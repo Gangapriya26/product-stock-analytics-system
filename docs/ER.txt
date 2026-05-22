@@ -1,0 +1,22 @@
+         +-------------------+
+          |   Dim_Product     |
+          |-------------------|
+          | product_id (PK)   |
+          | product_name      |
+          | category          |
+          +-------------------+
+
+                    |
+                    |
+                    | (FK)
+                    v
+
++-------------------+      +-------------------+      +-------------------+
+|  Dim_Warehouse    |      |   Fact_Inventory  |      |     Dim_Date      |
+|-------------------|      |-------------------|      |-------------------|
+| warehouse_key(PK) |----->| product_id (FK)   |<-----| date_id (PK)      |
+| warehouse_id      |      | warehouse_key(FK) |      | date              |
++-------------------+      | date_id (FK)      |      | year              |
+                           | stock_quantity    |      | month             |
+                           | reorder_level     |      | day               |
+                           +-------------------+

@@ -1,0 +1,9 @@
+product_id,product_name,category,warehouse_id,stock_quantity,reorder_level,date
+1,Phone,Electronics,W1,50,20,2024-01-01
+2,Laptop,Electronics,W1,10,15,2024-01-01
+3,Chair,Furniture,W2,100,30,2024-01-02
+4,Table,Furniture,W2,25,10,2024-01-02
+5,Charger,Electronics,W1,50,20,2024-01-01
+6,mouse,Electronics,W1,10,15,2024-01-01
+7,Sofa,Furniture,W2,100,30,2024-01-02
+8,Cot,Furniture,W2,25,10,2024-01-02
