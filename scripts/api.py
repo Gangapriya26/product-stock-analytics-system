@@ -5,28 +5,27 @@ import os
 
 app = Flask(__name__)
 
-# ✅ Get absolute path (VERY IMPORTANT FIX)
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# Adjust path based on your structure:
 # scripts/api.py → ../database/stock_analytics.db
 db_path = os.path.join(BASE_DIR, "..", "database", "stock_analytics.db")
 
-# ✅ Create engine
+# Create engine
 engine = create_engine(f"sqlite:///{db_path}")
 
-# ✅ Debug: Check tables at startup
+# Debug: Check tables at startup
 try:
     inspector = inspect(engine)
-    print("✅ Connected to DB at:", db_path)
-    print("✅ Available tables:", inspector.get_table_names())
+    print("Connected to DB at:", db_path)
+    print("Available tables:", inspector.get_table_names())
 except Exception as e:
-    print("❌ DB Connection Error:", e)
+    print("DB Connection Error:", e)
 
 
-# -----------------------------
+
 # API 1: Get All Products
-# -----------------------------
+
 @app.route('/products', methods=['GET'])
 def get_products():
     try:
@@ -37,9 +36,9 @@ def get_products():
         return {"error": str(e)}
 
 
-# -----------------------------
+
 # API 2: Total Stock per Product
-# -----------------------------
+
 @app.route('/stock-summary', methods=['GET'])
 def stock_summary():
     try:
@@ -56,9 +55,8 @@ def stock_summary():
         return {"error": str(e)}
 
 
-# -----------------------------
 # API 3: Low Stock Alert
-# -----------------------------
+
 @app.route('/low-stock', methods=['GET'])
 def low_stock():
     try:
@@ -75,9 +73,7 @@ def low_stock():
         return {"error": str(e)}
 
 
-# -----------------------------
-# Health Check API (optional)
-# -----------------------------
+
 @app.route('/')
 def home():
     return {
@@ -86,8 +82,8 @@ def home():
     }
 
 
-# -----------------------------
+
 # Run Server
-# -----------------------------
+
 if __name__ == '__main__':
     app.run(debug=True)
